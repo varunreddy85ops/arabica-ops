@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="% Arabica India" />
+<title>% Arabica India — Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ee;
+    --cream: #e8e0d4;
+    --warm-mid: #c8bba8;
+    --accent: #1a1a1a;
+    --gold: #b8935a;
+    --red: #8b2a2a;
+    --green: #2a5c3f;
+    --blue: #1e3a5f;
+    --border: rgba(10,10,10,0.12);
+    --shadow: 0 2px 20px rgba(10,10,10,0.08);
+    --radius: 2px;
+    --nav-h: 64px;
+    --tab-h: 60px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+  }
+  #app { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+
+/* NAV */
+.top-nav {
+height: var(–nav-h);
+background: var(–black);
+color: var(–white);
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 20px;
+flex-shrink: 0;
+position: relative;
+z-index: 100;
+}
+.nav-logo {
+font-family: ‘DM Serif Display’, serif;
+font-size: 22px;
+letter-spacing: -0.02em;
+color: var(–white);
+}
+.nav-logo span { color: var(–gold); }
+.nav-date {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+color: var(–warm-mid);
+letter-spacing: 0.1em;
+text-transform: uppercase;
+}
+.nav-menu-btn {
+background: none; border: none; cursor: pointer;
+color: var(–white); font-size: 20px; padding: 4px;
+display: flex; flex-direction: column; gap: 5px;
+}
+.nav-menu-btn span { display: block; width: 22px; height: 1.5px; background: var(–white); }
+
+/* CONTENT AREA */
+.content-area {
+flex: 1;
+overflow-y: auto;
+overflow-x: hidden;
+-webkit-overflow-scrolling: touch;
+background: var(–white);
+}
+
+/* BOTTOM TABS */
+.bottom-tabs {
+height: var(–tab-h);
+background: var(–black);
+display: flex;
+align-items: stretch;
+flex-shrink: 0;
+border-top: 1px solid rgba(255,255,255,0.08);
+padding-bottom: env(safe-area-inset-bottom);
+}
+.tab-btn {
+flex: 1; background: none; border: none; cursor: pointer;
+display: flex; flex-direction: column; align-items: center; justify-content: center;
+gap: 3px; color: var(–warm-mid); transition: color 0.2s;
+font-family: ‘DM Mono’, monospace; font-size: 9px; letter-spacing: 0.08em;
+text-transform: uppercase;
+}
+.tab-btn.active { color: var(–white); }
+.tab-btn.active .tab-icon { opacity: 1; }
+.tab-icon { font-size: 18px; opacity: 0.45; transition: opacity 0.2s; }
+
+/* PAGE SECTIONS */
+.page { display: none; animation: fadeIn 0.2s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* SECTION HEADER */
+.section-header {
+padding: 24px 20px 12px;
+border-bottom: 1px solid var(–border);
+}
+.section-title {
+font-family: ‘DM Serif Display’, serif;
+font-size: 26px;
+letter-spacing: -0.02em;
+line-height: 1.1;
+margin-bottom: 4px;
+}
+.section-sub {
+font-size: 12px;
+color: #666;
+font-family: ‘DM Mono’, monospace;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+
+/* DASHBOARD */
+.dash-hero {
+background: var(–black);
+color: var(–white);
+padding: 28px 20px 24px;
+}
+.dash-greeting {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+color: var(–warm-mid);
+letter-spacing: 0.15em;
+text-transform: uppercase;
+margin-bottom: 8px;
+}
+.dash-headline {
+font-family: ‘DM Serif Display’, serif;
+font-size: 30px;
+line-height: 1.15;
+letter-spacing: -0.02em;
+margin-bottom: 20px;
+}
+.dash-headline em { color: var(–gold); font-style: normal; }
+.kpi-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+}
+.kpi-card {
+background: rgba(255,255,255,0.06);
+border: 1px solid rgba(255,255,255,0.1);
+border-radius: var(–radius);
+padding: 14px 16px;
+}
+.kpi-val {
+font-family: ‘DM Mono’, monospace;
+font-size: 26px;
+font-weight: 500;
+line-height: 1;
+margin-bottom: 4px;
+}
+.kpi-label { font-size: 11px; color: var(–warm-mid); letter-spacing: 0.06em; }
+.kpi-status { font-size: 10px; margin-top: 6px; font-family: ‘DM Mono’, monospace; }
+.status-green { color: #5cb88a; }
+.status-amber { color: #e6b84a; }
+.status-red { color: #e05454; }
+
+/* PRIORITY LIST */
+.priority-section { padding: 20px; }
+.priority-title {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: #888;
+margin-bottom: 14px;
+}
+.priority-item {
+display: flex;
+align-items: flex-start;
+gap: 14px;
+padding: 14px 0;
+border-bottom: 1px solid var(–border);
+cursor: pointer;
+transition: opacity 0.15s;
+}
+.priority-item:active { opacity: 0.6; }
+.priority-item:last-child { border-bottom: none; }
+.p-dot {
+width: 8px; height: 8px; border-radius: 50%;
+margin-top: 5px; flex-shrink: 0;
+}
+.p-dot.red { background: var(–red); }
+.p-dot.amber { background: var(–gold); }
+.p-dot.green { background: var(–green); }
+.p-body { flex: 1; }
+.p-title { font-size: 14px; font-weight: 400; margin-bottom: 2px; }
+.p-meta { font-size: 11px; color: #888; font-family: ‘DM Mono’, monospace; }
+.p-arrow { color: #ccc; font-size: 16px; margin-top: 2px; }
+
+/* STORE TRACKER */
+.store-card {
+margin: 16px 20px;
+border: 1px solid var(–border);
+border-radius: var(–radius);
+overflow: hidden;
+}
+.store-card-header {
+background: var(–black);
+color: var(–white);
+padding: 16px 18px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+cursor: pointer;
+}
+.store-city {
+font-family: ‘DM Serif Display’, serif;
+font-size: 20px;
+letter-spacing: -0.01em;
+}
+.store-type-badge {
+font-family: ‘DM Mono’, monospace;
+font-size: 9px;
+padding: 3px 8px;
+border: 1px solid var(–gold);
+color: var(–gold);
+letter-spacing: 0.1em;
+text-transform: uppercase;
+}
+.store-progress-bar {
+height: 3px;
+background: rgba(255,255,255,0.12);
+}
+.store-progress-fill {
+height: 100%;
+background: var(–gold);
+transition: width 0.5s ease;
+}
+.store-stages { padding: 6px 0; }
+.stage-row {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 12px 18px;
+border-bottom: 1px solid var(–border);
+cursor: pointer;
+transition: background 0.15s;
+}
+.stage-row:last-child { border-bottom: none; }
+.stage-row:active { background: #f0ece6; }
+.stage-check {
+width: 22px; height: 22px; border-radius: 50%;
+border: 1.5px solid var(–border);
+display: flex; align-items: center; justify-content: center;
+flex-shrink: 0; font-size: 11px;
+transition: all 0.2s;
+}
+.stage-check.done { background: var(–black); border-color: var(–black); color: var(–white); }
+.stage-check.active { background: var(–gold); border-color: var(–gold); color: var(–white); }
+.stage-check.pending { background: transparent; }
+.stage-info { flex: 1; }
+.stage-name { font-size: 13px; font-weight: 400; margin-bottom: 1px; }
+.stage-date { font-size: 10px; color: #888; font-family: ‘DM Mono’, monospace; }
+.stage-assign {
+font-size: 10px; color: #888; font-family: ‘DM Mono’, monospace;
+text-align: right; flex-shrink: 0;
+}
+
+/* TASK MODAL */
+.modal-overlay {
+position: fixed; inset: 0;
+background: rgba(0,0,0,0.5);
+z-index: 200;
+display: flex; align-items: flex-end;
+animation: overlayIn 0.2s ease;
+}
+@keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-sheet {
+background: var(–white);
+width: 100%;
+max-height: 85dvh;
+border-radius: 12px 12px 0 0;
+overflow-y: auto;
+padding: 0 0 32px;
+animation: sheetUp 0.25s ease;
+}
+@keyframes sheetUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-handle {
+width: 36px; height: 4px; background: var(–cream);
+border-radius: 2px; margin: 12px auto 0;
+}
+.modal-header {
+padding: 20px 20px 16px;
+border-bottom: 1px solid var(–border);
+display: flex; align-items: flex-start; justify-content: space-between;
+}
+.modal-title { font-family: ‘DM Serif Display’, serif; font-size: 22px; }
+.modal-close {
+background: none; border: none; cursor: pointer;
+font-size: 22px; color: #888; padding: 0 0 0 12px;
+}
+.modal-body { padding: 20px; }
+.field-group { margin-bottom: 20px; }
+.field-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px; letter-spacing: 0.12em;
+text-transform: uppercase; color: #888;
+margin-bottom: 6px;
+}
+.field-input {
+width: 100%; padding: 12px 14px;
+border: 1px solid var(–border); border-radius: var(–radius);
+font-family: ‘Jost’, sans-serif; font-size: 14px;
+background: var(–white); color: var(–black);
+outline: none;
+}
+.field-input:focus { border-color: var(–black); }
+.field-select {
+width: 100%; padding: 12px 14px;
+border: 1px solid var(–border); border-radius: var(–radius);
+font-family: ‘Jost’, sans-serif; font-size: 14px;
+background: var(–white); color: var(–black);
+outline: none; appearance: none;
+background-image: url(“data:image/svg+xml,%3Csvg xmlns=‘http://www.w3.org/2000/svg’ width=‘12’ height=‘8’ viewBox=‘0 0 12 8’%3E%3Cpath d=‘M1 1l5 5 5-5’ stroke=’%23888’ stroke-width=‘1.5’ fill=‘none’/%3E%3C/svg%3E”);
+background-repeat: no-repeat; background-position: right 14px center;
+}
+.btn-primary {
+width: 100%; padding: 15px;
+background: var(–black); color: var(–white);
+border: none; border-radius: var(–radius);
+font-family: ‘DM Mono’, monospace; font-size: 12px;
+letter-spacing: 0.1em; text-transform: uppercase;
+cursor: pointer; margin-top: 8px;
+transition: opacity 0.15s;
+}
+.btn-primary:active { opacity: 0.8; }
+.btn-secondary {
+width: 100%; padding: 14px;
+background: transparent; color: var(–black);
+border: 1px solid var(–border); border-radius: var(–radius);
+font-family: ‘DM Mono’, monospace; font-size: 12px;
+letter-spacing: 0.1em; text-transform: uppercase;
+cursor: pointer; margin-top: 8px;
+transition: all 0.15s;
+}
+.btn-secondary:active { background: var(–cream); }
+
+/* HIRING */
+.hire-track-header {
+padding: 14px 20px 10px;
+display: flex; align-items: center; justify-content: space-between;
+}
+.hire-track-title {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px; letter-spacing: 0.12em;
+text-transform: uppercase; color: #888;
+}
+.hire-count {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px; color: var(–gold);
+}
+.hire-card {
+margin: 6px 20px;
+border: 1px solid var(–border);
+border-radius: var(–radius);
+padding: 14px 16px;
+display: flex; align-items: center; gap: 14px;
+cursor: pointer; transition: background 0.15s;
+}
+.hire-card:active { background: var(–cream); }
+.hire-avatar {
+width: 40px; height: 40px; border-radius: 50%;
+background: var(–cream); display: flex; align-items: center; justify-content: center;
+font-size: 16px; flex-shrink: 0;
+}
+.hire-info { flex: 1; }
+.hire-role { font-size: 13px; font-weight: 400; margin-bottom: 2px; }
+.hire-dept { font-size: 11px; color: #888; font-family: ‘DM Mono’, monospace; }
+.hire-stage {
+font-family: ‘DM Mono’, monospace;
+font-size: 9px; padding: 3px 8px;
+border-radius: 20px; letter-spacing: 0.06em;
+text-transform: uppercase; flex-shrink: 0;
+}
+.stage-open { background: #fff3cd; color: #8a6000; }
+.stage-interview { background: #d4edda; color: #1a5c2a; }
+.stage-offer { background: #cce5ff; color: #004085; }
+.stage-hired { background: var(–black); color: var(–white); }
+
+/* LICENSES */
+.lic-card {
+margin: 8px 20px;
+border: 1px solid var(–border);
+border-radius: var(–radius);
+padding: 14px 16px;
+display: flex; align-items: center; gap: 14px;
+cursor: pointer; transition: background 0.15s;
+}
+.lic-card:active { background: var(–cream); }
+.lic-icon-wrap {
+width: 40px; height: 40px;
+display: flex; align-items: center; justify-content: center;
+font-size: 20px; flex-shrink: 0;
+background: var(–cream); border-radius: var(–radius);
+}
+.lic-info { flex: 1; }
+.lic-name { font-size: 13px; font-weight: 400; margin-bottom: 2px; }
+.lic-meta { font-size: 11px; color: #888; font-family: ‘DM Mono’, monospace; }
+.lic-badge {
+font-family: ‘DM Mono’, monospace;
+font-size: 9px; padding: 3px 8px;
+border-radius: 20px; letter-spacing: 0.06em;
+text-transform: uppercase; flex-shrink: 0;
+white-space: nowrap;
+}
+.lic-ok { background: #d4edda; color: #1a5c2a; }
+.lic-pending { background: #fff3cd; color: #8a6000; }
+.lic-urgent { background: #f8d7da; color: #721c24; }
+.lic-na { background: var(–cream); color: #888; }
+
+/* SUPPLY CHAIN */
+.supply-summary {
+margin: 16px 20px;
+background: var(–black);
+color: var(–white);
+border-radius: var(–radius);
+padding: 20px;
+}
+.supply-title {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px; letter-spacing: 0.12em;
+text-transform: uppercase; color: var(–warm-mid);
+margin-bottom: 12px;
+}
+.supply-metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.supply-metric-val {
+font-family: ‘DM Mono’, monospace;
+font-size: 20px; font-weight: 500;
+margin-bottom: 2px;
+}
+.supply-metric-label { font-size: 10px; color: var(–warm-mid); }
+.order-card {
+margin: 8px 20px;
+border: 1px solid var(–border);
+border-radius: var(–radius);
+padding: 14px 16px;
+cursor: pointer; transition: background 0.15s;
+}
+.order-card:active { background: var(–cream); }
+.order-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.order-id { font-family: ‘DM Mono’, monospace; font-size: 11px; color: #888; }
+.order-status {
+font-family: ‘DM Mono’, monospace;
+font-size: 9px; padding: 3px 8px;
+border-radius: 20px; letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+.order-transit { background: #cce5ff; color: #004085; }
+.order-customs { background: #fff3cd; color: #8a6000; }
+.order-delivered { background: #d4edda; color: #1a5c2a; }
+.order-placed { background: var(–cream); color: #555; }
+.order-desc { font-size: 13px; font-weight: 400; margin-bottom: 6px; }
+.order-detail { font-size: 11px; color: #888; font-family: ‘DM Mono’, monospace; }
+
+/* B2B */
+.b2b-pipeline {
+display: flex; gap: 0;
+overflow-x: auto;
+padding: 16px 20px;
+-webkit-overflow-scrolling: touch;
+scrollbar-width: none;
+}
+.b2b-pipeline::-webkit-scrollbar { display: none; }
+.pipeline-stage {
+flex-shrink: 0;
+width: 130px;
+margin-right: 10px;
+}
+.pipeline-stage-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 9px; letter-spacing: 0.1em;
+text-transform: uppercase; color: #888;
+margin-bottom: 10px; padding-bottom: 8px;
+border-bottom: 2px solid var(–border);
+}
+.pipeline-stage-label.active-stage { border-color: var(–gold); color: var(–gold); }
+.b2b-card {
+background: var(–cream);
+border-radius: var(–radius);
+padding: 12px;
+margin-bottom: 8px;
+cursor: pointer; transition: all 0.15s;
+border: 1px solid transparent;
+}
+.b2b-card:active { border-color: var(–gold); }
+.b2b-name { font-size: 12px; font-weight: 500; margin-bottom: 2px; }
+.b2b-detail { font-size: 10px; color: #888; font-family: ‘DM Mono’, monospace; }
+
+/* CONTACTS */
+.contact-card {
+margin: 8px 20px;
+border: 1px solid var(–border);
+border-radius: var(–radius);
+padding: 14px 16px;
+display: flex; align-items: center; gap: 14px;
+}
+.contact-avatar {
+width: 44px; height: 44px; border-radius: 50%;
+background: var(–black); color: var(–white);
+display: flex; align-items: center; justify-content: center;
+font-family: ‘DM Serif Display’, serif;
+font-size: 16px; flex-shrink: 0;
+}
+.contact-info { flex: 1; }
+.contact-name { font-size: 14px; font-weight: 400; margin-bottom: 2px; }
+.contact-role { font-size: 11px; color: #888; font-family: ‘DM Mono’, monospace; margin-bottom: 1px; }
+.contact-org { font-size: 11px; color: #aaa; }
+.contact-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.contact-btn {
+width: 36px; height: 36px; border-radius: 50%;
+background: var(–cream); border: none; cursor: pointer;
+display: flex; align-items: center; justify-content: center;
+font-size: 15px; transition: background 0.15s;
+text-decoration: none;
+}
+.contact-btn:active { background: var(–warm-mid); }
+.contact-btn.call-btn { background: var(–black); }
+
+/* BRAND / MARKETING */
+.campaign-card {
+margin: 8px 20px;
+border: 1px solid var(–border);
+border-radius: var(–radius);
+padding: 16px;
+cursor: pointer; transition: background 0.15s;
+}
+.campaign-card:active { background: var(–cream); }
+.campaign-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+.campaign-title { font-size: 14px; font-weight: 400; }
+.campaign-tag {
+font-family: ‘DM Mono’, monospace;
+font-size: 9px; padding: 3px 8px;
+border-radius: 20px; letter-spacing: 0.06em;
+text-transform: uppercase; flex-shrink: 0;
+}
+.tag-launch { background: var(–black); color: var(–white); }
+.tag-social { background: #e8d5f5; color: #5a1a8a; }
+.tag-pr { background: #cce5ff; color: #004085; }
+.tag-brand { background: #fff3cd; color: #8a6000; }
+.campaign-progress-wrap { margin-top: 10px; }
+.campaign-progress-label { display: flex; justify-content: space-between; font-size: 11px; color: #888; margin-bottom: 4px; }
+.campaign-bar { height: 3px; background: var(–cream); border-radius: 2px; }
+.campaign-fill { height: 100%; background: var(–black); border-radius: 2px; }
+
+/* OBLIGATIONS */
+.obligation-card {
+margin: 8px 20px;
+border-left: 3px solid var(–black);
+padding: 14px 16px;
+background: var(–cream);
+cursor: pointer;
+}
+.obligation-card.urgent { border-color: var(–red); }
+.obligation-card.upcoming { border-color: var(–gold); }
+.obligation-card.ok { border-color: var(–green); }
+.ob-date { font-family: ‘DM Mono’, monospace; font-size: 10px; color: #888; margin-bottom: 4px; }
+.ob-title { font-size: 14px; font-weight: 400; margin-bottom: 2px; }
+.ob-detail { font-size: 11px; color: #888; }
+
+/* FAB */
+.fab {
+position: fixed; right: 20px; bottom: calc(var(–tab-h) + 20px + env(safe-area-inset-bottom));
+width: 52px; height: 52px; border-radius: 50%;
+background: var(–black); color: var(–white);
+border: none; cursor: pointer; font-size: 22px;
+display: flex; align-items: center; justify-content: center;
+box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+z-index: 50; transition: transform 0.15s;
+}
+.fab:active { transform: scale(0.92); }
+
+/* EMPTY STATE */
+.empty-state {
+padding: 48px 20px;
+text-align: center;
+color: #aaa;
+}
+.empty-icon { font-size: 40px; margin-bottom: 12px; }
+.empty-text { font-size: 14px; line-height: 1.5; }
+
+/* NOTES / LOG */
+.log-entry {
+padding: 14px 20px;
+border-bottom: 1px solid var(–border);
+}
+.log-entry:last-child { border-bottom: none; }
+.log-time { font-family: ‘DM Mono’, monospace; font-size: 10px; color: #888; margin-bottom: 4px; }
+.log-text { font-size: 14px; line-height: 1.5; }
+.log-tag { display: inline-block; margin-top: 6px; font-family: ‘DM Mono’, monospace; font-size: 9px; padding: 2px 7px; background: var(–cream); border-radius: 20px; color: #666; }
+
+/* CHIPS */
+.chips-row { display: flex; gap: 8px; overflow-x: auto; padding: 12px 20px; scrollbar-width: none; }
+.chips-row::-webkit-scrollbar { display: none; }
+.chip {
+flex-shrink: 0; padding: 6px 14px;
+border: 1px solid var(–border); border-radius: 20px;
+font-family: ‘DM Mono’, monospace; font-size: 10px;
+letter-spacing: 0.06em; text-transform: uppercase;
+cursor: pointer; background: transparent; color: #666;
+transition: all 0.15s;
+}
+.chip.active { background: var(–black); color: var(–white); border-color: var(–black); }
+
+/* ADD BUTTON INLINE */
+.add-btn {
+display: flex; align-items: center; gap: 8px;
+margin: 12px 20px;
+padding: 12px 16px;
+border: 1.5px dashed var(–warm-mid);
+border-radius: var(–radius);
+background: transparent; color: #888;
+font-family: ‘DM Mono’, monospace;
+font-size: 11px; letter-spacing: 0.08em;
+text-transform: uppercase; cursor: pointer;
+transition: all 0.15s; width: calc(100% - 40px);
+}
+.add-btn:active { border-color: var(–black); color: var(–black); }
+
+.divider { height: 1px; background: var(–border); margin: 4px 20px; }
+.spacer { height: 80px; }
+</style>
+
+</head>
+<body>
+<div id="app">
+  <!-- TOP NAV -->
+  <nav class="top-nav">
+    <div class="nav-logo"><span>%</span> Arabica India</div>
+    <div class="nav-date" id="navDate"></div>
+  </nav>
+
+  <!-- CONTENT -->
+
+  <div class="content-area" id="contentArea">
+
+```
+<!-- DASHBOARD -->
+<div class="page active" id="page-dashboard">
+  <div class="dash-hero">
+    <div class="dash-greeting">Operations Overview</div>
+    <div class="dash-headline">Good <span id="timeOfDay"></span>,<br><em>See the world<br>through coffee.</em></div>
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-stores">1</div>
+        <div class="kpi-label">Stores Active</div>
+        <div class="kpi-status status-amber">↗ 2 in pipeline</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-tasks">0</div>
+        <div class="kpi-label">Open Tasks</div>
+        <div class="kpi-status status-red" id="kpi-tasks-status">↑ Review needed</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-hires">0</div>
+        <div class="kpi-label">Open Roles</div>
+        <div class="kpi-status status-amber">Corporate + Store</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-licenses">0</div>
+        <div class="kpi-label">Licenses OK</div>
+        <div class="kpi-status status-green" id="kpi-lic-status">Tracking active</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="priority-section">
+    <div class="priority-title">🔴 Needs Attention Today</div>
+    <div id="priorityList">
+      <div class="priority-item" onclick="switchTab('stores')">
+        <div class="p-dot red"></div>
+        <div class="p-body">
+          <div class="p-title">Hyderabad — Site Lease Finalisation</div>
+          <div class="p-meta">Store Tracker · Due this month</div>
+        </div>
+        <div class="p-arrow">›</div>
+      </div>
+      <div class="priority-item" onclick="switchTab('hiring')">
+        <div class="p-dot red"></div>
+        <div class="p-body">
+          <div class="p-title">Hire Head of Operations</div>
+          <div class="p-meta">Hiring · Corporate Track · Urgent</div>
+        </div>
+        <div class="p-arrow">›</div>
+      </div>
+      <div class="priority-item" onclick="switchTab('licenses')">
+        <div class="p-dot amber"></div>
+        <div class="p-body">
+          <div class="p-title">FSSAI License Application — HYD</div>
+          <div class="p-meta">Licenses · Not yet initiated</div>
+        </div>
+        <div class="p-arrow">›</div>
+      </div>
+      <div class="priority-item" onclick="switchTab('supply')">
+        <div class="p-dot amber"></div>
+        <div class="p-body">
+          <div class="p-title">First Bean Shipment — Set up import account</div>
+          <div class="p-meta">Supply Chain · Pre-open requirement</div>
+        </div>
+        <div class="p-arrow">›</div>
+      </div>
+      <div class="priority-item" onclick="switchTab('brand')">
+        <div class="p-dot amber"></div>
+        <div class="p-body">
+          <div class="p-title">Brand Launch Plan — Hyderabad</div>
+          <div class="p-meta">Brand & Marketing · Strategy needed</div>
+        </div>
+        <div class="p-arrow">›</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="priority-section" style="padding-top:0">
+    <div class="priority-title">📅 Upcoming Franchise Obligations</div>
+    <div class="priority-item" onclick="switchTab('obligations')">
+      <div class="p-dot green"></div>
+      <div class="p-body">
+        <div class="p-title">Store 1 Opening Target — 1 Jan 2027</div>
+        <div class="p-meta">Franchise · ~9 months away</div>
+      </div>
+      <div class="p-arrow">›</div>
+    </div>
+    <div class="priority-item" onclick="switchTab('obligations')">
+      <div class="p-dot green"></div>
+      <div class="p-body">
+        <div class="p-title">Monthly Royalty — 5% of Net Sales</div>
+        <div class="p-meta">Franchise · From first store opening</div>
+      </div>
+      <div class="p-arrow">›</div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- STORE TRACKER -->
+<div class="page" id="page-stores">
+  <div class="section-header">
+    <div class="section-title">Store Tracker</div>
+    <div class="section-sub">PMC · Construction · Opening</div>
+  </div>
+
+  <div id="storeList"></div>
+
+  <button class="add-btn" onclick="showAddStoreModal()">+ Add New Store</button>
+  <div class="spacer"></div>
+</div>
+
+<!-- HIRING -->
+<div class="page" id="page-hiring">
+  <div class="section-header">
+    <div class="section-title">Hiring Tracker</div>
+    <div class="section-sub">Corporate + Store Level</div>
+  </div>
+  <div class="chips-row" id="hiringChips">
+    <button class="chip active" onclick="filterHiring('all',this)">All</button>
+    <button class="chip" onclick="filterHiring('corporate',this)">Corporate</button>
+    <button class="chip" onclick="filterHiring('store',this)">Store Ops</button>
+    <button class="chip" onclick="filterHiring('barista',this)">Baristas</button>
+  </div>
+  <div id="hiringList"></div>
+  <button class="add-btn" onclick="showAddHireModal()">+ Add Open Role</button>
+  <div class="spacer"></div>
+</div>
+
+<!-- LICENSES -->
+<div class="page" id="page-licenses">
+  <div class="section-header">
+    <div class="section-title">Licenses & Compliance</div>
+    <div class="section-sub">Permits · Insurance · Renewals</div>
+  </div>
+  <div class="chips-row" id="licChips">
+    <button class="chip active" onclick="filterLic('all',this)">All</button>
+    <button class="chip" onclick="filterLic('pending',this)">Pending</button>
+    <button class="chip" onclick="filterLic('active',this)">Active</button>
+    <button class="chip" onclick="filterLic('expiring',this)">Expiring</button>
+  </div>
+  <div id="licenseList"></div>
+  <button class="add-btn" onclick="showAddLicModal()">+ Add License / Permit</button>
+  <div class="spacer"></div>
+</div>
+
+<!-- SUPPLY CHAIN -->
+<div class="page" id="page-supply">
+  <div class="section-header">
+    <div class="section-title">Supply Chain</div>
+    <div class="section-sub">Beans · Equipment · Vendors</div>
+  </div>
+  <div class="supply-summary">
+    <div class="supply-title">Current Status</div>
+    <div class="supply-metrics">
+      <div>
+        <div class="supply-metric-val" id="sc-orders">0</div>
+        <div class="supply-metric-label">Active Orders</div>
+      </div>
+      <div>
+        <div class="supply-metric-val">—</div>
+        <div class="supply-metric-label">Last Delivery</div>
+      </div>
+      <div>
+        <div class="supply-metric-val" id="sc-vendors">0</div>
+        <div class="supply-metric-label">Vendors</div>
+      </div>
+    </div>
+  </div>
+  <div class="hire-track-header">
+    <div class="hire-track-title">Bean & Equipment Orders</div>
+    <button class="hire-count" onclick="showAddOrderModal()">+ New Order</button>
+  </div>
+  <div id="orderList">
+    <div class="empty-state">
+      <div class="empty-icon">🌱</div>
+      <div class="empty-text">No orders yet.<br>Add your first bean order to get started.</div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- B2B SALES -->
+<div class="page" id="page-b2b">
+  <div class="section-header">
+    <div class="section-title">B2B Bean Sales</div>
+    <div class="section-sub">Wholesale Pipeline</div>
+  </div>
+  <div class="b2b-pipeline" id="b2bPipeline">
+    <div class="pipeline-stage">
+      <div class="pipeline-stage-label active-stage">Prospect</div>
+      <div class="b2b-card" onclick="showB2BDetail('Hotels / HoReCa')">
+        <div class="b2b-name">Hotels / HoReCa</div>
+        <div class="b2b-detail">Segment · Initial contact</div>
+      </div>
+      <div class="b2b-card" onclick="showB2BDetail('Specialty Cafes')">
+        <div class="b2b-name">Specialty Cafes</div>
+        <div class="b2b-detail">Segment · Mapping</div>
+      </div>
+    </div>
+    <div class="pipeline-stage">
+      <div class="pipeline-stage-label">Contacted</div>
+      <div class="b2b-card">
+        <div class="b2b-name">Add prospect</div>
+        <div class="b2b-detail">Tap to add</div>
+      </div>
+    </div>
+    <div class="pipeline-stage">
+      <div class="pipeline-stage-label">Sampling</div>
+      <div class="b2b-card">
+        <div class="b2b-name">Add prospect</div>
+        <div class="b2b-detail">Tap to add</div>
+      </div>
+    </div>
+    <div class="pipeline-stage">
+      <div class="pipeline-stage-label">Negotiating</div>
+      <div class="b2b-card">
+        <div class="b2b-name">Add prospect</div>
+        <div class="b2b-detail">Tap to add</div>
+      </div>
+    </div>
+    <div class="pipeline-stage">
+      <div class="pipeline-stage-label">Closed</div>
+      <div class="b2b-card">
+        <div class="b2b-name">—</div>
+        <div class="b2b-detail">No accounts yet</div>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <button class="add-btn" onclick="showAddB2BModal()">+ Add B2B Prospect</button>
+  <div class="hire-track-header" style="margin-top:8px">
+    <div class="hire-track-title">Active Accounts</div>
+  </div>
+  <div class="empty-state" style="padding:24px 20px">
+    <div class="empty-text">No active accounts yet.<br>Move prospects through your pipeline.</div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- CONTACTS -->
+<div class="page" id="page-contacts">
+  <div class="section-header">
+    <div class="section-title">Contacts</div>
+    <div class="section-sub">Vendors · Partners · Arabica Team</div>
+  </div>
+  <div class="chips-row" id="contactChips">
+    <button class="chip active" onclick="filterContacts('all',this)">All</button>
+    <button class="chip" onclick="filterContacts('arabica',this)">% Arabica</button>
+    <button class="chip" onclick="filterContacts('vendor',this)">Vendors</button>
+    <button class="chip" onclick="filterContacts('legal',this)">Legal</button>
+    <button class="chip" onclick="filterContacts('design',this)">Design</button>
+  </div>
+  <div id="contactList"></div>
+  <button class="add-btn" onclick="showAddContactModal()">+ Add Contact</button>
+  <div class="spacer"></div>
+</div>
+
+<!-- BRAND & MARKETING -->
+<div class="page" id="page-brand">
+  <div class="section-header">
+    <div class="section-title">Brand & Marketing</div>
+    <div class="section-sub">Campaigns · Social · PR</div>
+  </div>
+  <div id="campaignList"></div>
+  <button class="add-btn" onclick="showAddCampaignModal()">+ Add Campaign / Initiative</button>
+  <div class="spacer"></div>
+</div>
+
+<!-- FRANCHISE OBLIGATIONS -->
+<div class="page" id="page-obligations">
+  <div class="section-header">
+    <div class="section-title">Franchise Obligations</div>
+    <div class="section-sub">Contract · Targets · Payments</div>
+  </div>
+  <div id="obligationList"></div>
+  <div class="spacer"></div>
+</div>
+
+<!-- DAILY LOG -->
+<div class="page" id="page-log">
+  <div class="section-header">
+    <div class="section-title">Daily Log</div>
+    <div class="section-sub">Notes · Decisions · Site Visits</div>
+  </div>
+  <div style="padding:16px 20px">
+    <textarea class="field-input" id="logInput" placeholder="Write a note, decision, or site visit summary..." rows="3" style="resize:none; border-radius:4px;"></textarea>
+    <select class="field-select" id="logTag" style="margin-top:8px">
+      <option value="General">General</option>
+      <option value="Site Visit">Site Visit</option>
+      <option value="Decision">Decision</option>
+      <option value="Call / Meeting">Call / Meeting</option>
+      <option value="Vendor">Vendor</option>
+      <option value="Finance">Finance</option>
+    </select>
+    <button class="btn-primary" style="margin-top:8px" onclick="addLogEntry()">Save Note</button>
+  </div>
+  <div id="logList"></div>
+  <div class="spacer"></div>
+</div>
+```
+
+  </div><!-- end content-area -->
+
+  <!-- BOTTOM TABS -->
+
+  <nav class="bottom-tabs">
+    <button class="tab-btn active" onclick="switchTab('dashboard')" id="tab-dashboard">
+      <span class="tab-icon">⌂</span>
+      <span>Home</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('stores')" id="tab-stores">
+      <span class="tab-icon">⊞</span>
+      <span>Stores</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('hiring')" id="tab-hiring">
+      <span class="tab-icon">👤</span>
+      <span>Hiring</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('licenses')" id="tab-licenses">
+      <span class="tab-icon">📋</span>
+      <span>Licenses</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('supply')" id="tab-supply">
+      <span class="tab-icon">📦</span>
+      <span>Supply</span>
+    </button>
+  </nav>
+
+</div><!-- end app -->
+
+<!-- MODAL CONTAINER -->
+
+<div id="modalContainer"></div>
+
+<script>
+// ============================================================
+// DATA STORE (localStorage for persistence)
+// ============================================================
+const DB = {
+  get(key) { try { return JSON.parse(localStorage.getItem('arabica_' + key)) || []; } catch(e) { return []; } },
+  set(key, val) { localStorage.setItem('arabica_' + key, JSON.stringify(val)); },
+  getObj(key, def={}) { try { return JSON.parse(localStorage.getItem('arabica_' + key)) || def; } catch(e) { return def; } },
+  setObj(key, val) { localStorage.setItem('arabica_' + key, JSON.stringify(val)); }
+};
+
+// ============================================================
+// SEED DATA (only on first load)
+// ============================================================
+function seedData() {
+  if (DB.getObj('seeded').done) return;
+
+  DB.set('stores', [
+    {
+      id: 'hyd', city: 'Hyderabad', type: 'Flagship',
+      targetOpen: '2027-01-01', status: 'In Progress',
+      stages: [
+        { name: 'Site Identification', status: 'done', date: 'Mar 2026', owner: 'Founders' },
+        { name: 'Site Visit & Shortlisting', status: 'done', date: 'Mar 2026', owner: 'Founders' },
+        { name: 'Lease Negotiation', status: 'active', date: 'Apr 2026', owner: 'Legal' },
+        { name: 'Lease Signed', status: 'pending', date: 'May 2026', owner: 'Legal' },
+        { name: 'Operating Permit from % Arabica', status: 'pending', date: 'May 2026', owner: 'ARABICA HQ' },
+        { name: 'Architect Briefed', status: 'pending', date: 'Jun 2026', owner: 'Designated Designer' },
+        { name: 'Design Approval by % Arabica', status: 'pending', date: 'Jul 2026', owner: 'ARABICA HQ' },
+        { name: 'Building Permits / NOCs', status: 'pending', date: 'Aug 2026', owner: 'Legal + PMC' },
+        { name: 'Fit-Out & Construction', status: 'pending', date: 'Sep–Nov 2026', owner: 'Contractor' },
+        { name: 'Equipment Installation', status: 'pending', date: 'Nov 2026', owner: 'Vendor' },
+        { name: 'ARABICA Inspection & Certification', status: 'pending', date: 'Dec 2026', owner: 'ARABICA HQ' },
+        { name: 'Staff Training', status: 'pending', date: 'Dec 2026', owner: 'Ops Head' },
+        { name: 'Soft Launch', status: 'pending', date: 'Dec 2026', owner: 'Ops' },
+        { name: 'Grand Opening', status: 'pending', date: 'Jan 2027', owner: 'All' }
+      ]
+    },
+    {
+      id: 'mum', city: 'Mumbai', type: 'Flagship',
+      targetOpen: '2027-07-01', status: 'Planning',
+      stages: [
+        { name: 'Site Identification', status: 'active', date: 'Q3 2026', owner: 'Founders' },
+        { name: 'Site Visit & Shortlisting', status: 'pending', date: 'Q4 2026', owner: 'Founders' },
+        { name: 'Lease Negotiation', status: 'pending', date: 'Q4 2026', owner: 'Legal' },
+        { name: 'Lease Signed', status: 'pending', date: 'Q1 2027', owner: 'Legal' },
+        { name: 'Operating Permit from % Arabica', status: 'pending', date: 'Q1 2027', owner: 'ARABICA HQ' },
+        { name: 'Architect Briefed', status: 'pending', date: 'Q1 2027', owner: 'Designated Designer' },
+        { name: 'Design Approval by % Arabica', status: 'pending', date: 'Q2 2027', owner: 'ARABICA HQ' },
+        { name: 'Building Permits / NOCs', status: 'pending', date: 'Q2 2027', owner: 'Legal + PMC' },
+        { name: 'Fit-Out & Construction', status: 'pending', date: 'Q2–Q3 2027', owner: 'Contractor' },
+        { name: 'Equipment Installation', status: 'pending', date: 'Q3 2027', owner: 'Vendor' },
+        { name: 'ARABICA Inspection & Certification', status: 'pending', date: 'Q3 2027', owner: 'ARABICA HQ' },
+        { name: 'Staff Training', status: 'pending', date: 'Q3 2027', owner: 'Ops Head' },
+        { name: 'Grand Opening', status: 'pending', date: 'Jul 2027', owner: 'All' }
+      ]
+    },
+    {
+      id: 'blr', city: 'Bangalore', type: 'Flagship',
+      targetOpen: '2027-07-01', status: 'Planning',
+      stages: [
+        { name: 'Site Identification', status: 'active', date: 'Q3 2026', owner: 'Founders' },
+        { name: 'Site Visit & Shortlisting', status: 'pending', date: 'Q4 2026', owner: 'Founders' },
+        { name: 'Lease Negotiation', status: 'pending', date: 'Q4 2026', owner: 'Legal' },
+        { name: 'Lease Signed', status: 'pending', date: 'Q1 2027', owner: 'Legal' },
+        { name: 'Operating Permit from % Arabica', status: 'pending', date: 'Q1 2027', owner: 'ARABICA HQ' },
+        { name: 'Architect Briefed', status: 'pending', date: 'Q1 2027', owner: 'Designated Designer' },
+        { name: 'Design Approval by % Arabica', status: 'pending', date: 'Q2 2027', owner: 'ARABICA HQ' },
+        { name: 'Fit-Out & Construction', status: 'pending', date: 'Q2–Q3 2027', owner: 'Contractor' },
+        { name: 'Grand Opening', status: 'pending', date: 'Jul 2027', owner: 'All' }
+      ]
+    }
+  ]);
+
+  DB.set('hiring', [
+    { id: 'h1', role: 'Head of Operations', dept: 'corporate', track: 'corporate', stage: 'open', icon: '👔', urgent: true },
+    { id: 'h2', role: 'Head of Marketing', dept: 'corporate', track: 'corporate', stage: 'open', icon: '📣', urgent: true },
+    { id: 'h3', role: 'Finance & Compliance Manager', dept: 'corporate', track: 'corporate', stage: 'open', icon: '📊', urgent: false },
+    { id: 'h4', role: 'Supply Chain / Procurement Lead', dept: 'corporate', track: 'corporate', stage: 'open', icon: '🔗', urgent: false },
+    { id: 'h5', role: 'Store Manager — Hyderabad', dept: 'store', track: 'store', stage: 'open', icon: '🏪', urgent: true },
+    { id: 'h6', role: 'Assistant Manager — Hyderabad', dept: 'store', track: 'store', stage: 'open', icon: '🏪', urgent: false },
+    { id: 'h7', role: 'Head Barista — Hyderabad', dept: 'barista', track: 'barista', stage: 'open', icon: '☕', urgent: true },
+    { id: 'h8', role: 'Barista × 4 — Hyderabad', dept: 'barista', track: 'barista', stage: 'open', icon: '☕', urgent: false },
+  ]);
+
+  DB.set('licenses', [
+    { id: 'l1', name: 'FSSAI License', store: 'Hyderabad', type: 'Food Safety', status: 'pending', expiry: '', notes: 'Apply after lease signed', icon: '🍽️' },
+    { id: 'l2', name: 'GST Registration', store: 'Corporate', type: 'Tax', status: 'pending', expiry: '', notes: 'Entity registration needed first', icon: '📑' },
+    { id: 'l3', name: 'Shop & Establishment License', store: 'Hyderabad', type: 'Labour', status: 'pending', expiry: '', notes: 'State labour dept.', icon: '🏛️' },
+    { id: 'l4', name: 'Fire NOC', store: 'Hyderabad', type: 'Safety', status: 'pending', expiry: '', notes: 'Post fit-out inspection', icon: '🔥' },
+    { id: 'l5', name: 'Trade License', store: 'Hyderabad', type: 'Municipal', status: 'pending', expiry: '', notes: 'GHMC / Municipal Corp.', icon: '🏢' },
+    { id: 'l6', name: 'Music License (PPL + IPRS)', store: 'Hyderabad', type: 'IP', status: 'pending', expiry: '', notes: 'Required to play music in-store', icon: '🎵' },
+    { id: 'l7', name: 'Import Export Code (IEC)', store: 'Corporate', type: 'Trade', status: 'pending', expiry: '', notes: 'DGFT — needed for bean imports', icon: '🌐' },
+    { id: 'l8', name: 'Commercial General Liability Insurance', store: 'Corporate', type: 'Insurance', status: 'pending', expiry: '', notes: 'Annual policy', icon: '🛡️' },
+    { id: 'l9', name: 'Property / Asset Insurance', store: 'Hyderabad', type: 'Insurance', status: 'pending', expiry: '', notes: 'Post fit-out', icon: '🛡️' },
+    { id: 'l10', name: 'Workmen Compensation Insurance', store: 'Corporate', type: 'Insurance', status: 'pending', expiry: '', notes: 'All stores', icon: '🛡️' },
+    { id: 'l11', name: 'Eating House License', store: 'Hyderabad', type: 'Municipal', status: 'pending', expiry: '', notes: 'Some states require this', icon: '🍴' },
+  ]);
+
+  DB.set('contacts', [
+    { id: 'c1', name: 'Ken Shoji', initials: 'KS', role: 'Director / Founder', org: '% Arabica HQ', phone: '', email: 'ken@arabica.coffee', cat: 'arabica' },
+    { id: 'c2', name: 'ARABICA Ops', initials: 'AO', role: 'Operations Contact', org: '% Arabica HQ', phone: '', email: '', cat: 'arabica' },
+  ]);
+
+  DB.set('campaigns', [
+    { id: 'm1', title: 'Brand Identity — India Launch', tag: 'brand', progress: 15, notes: 'Adapt global brand for Indian market. Work with % Arabica-approved guidelines.' },
+    { id: 'm2', title: 'Social Media Presence Setup', tag: 'social', progress: 5, notes: 'IG, Facebook, LinkedIn. Hyderabad-first content strategy.' },
+    { id: 'm3', title: 'Hyderabad Grand Opening PR', tag: 'pr', progress: 0, notes: 'Press kit, media list, invite list for launch.' },
+    { id: 'm4', title: 'Pre-Launch Waitlist Campaign', tag: 'launch', progress: 0, notes: 'Build anticipation. Email capture + IG countdown.' },
+  ]);
+
+  DB.set('obligations', [
+    { id: 'ob1', title: 'Exclusive Franchise Fee — US$400,000', date: 'Within 5 days of signing', urgency: 'urgent', detail: 'One-time payment. No refund on termination.' },
+    { id: 'ob2', title: 'Store 1 Opening — Hyderabad', date: '1 Jan 2027 (Postponed: 1 Jul 2027)', urgency: 'upcoming', detail: 'Loss of exclusivity if missed without waiver.' },
+    { id: 'ob3', title: 'Stores 2 & 3 Opening — Mumbai + Bangalore', date: '1 Jul 2027 (Postponed: 1 Jan 2028)', urgency: 'upcoming', detail: 'Per Schedule 6 of Agreement.' },
+    { id: 'ob4', title: 'Monthly Royalty — 5% Net Sales', date: 'Monthly from first store opening', urgency: 'upcoming', detail: 'Payable within agreed period each month.' },
+    { id: 'ob5', title: 'ARABICA Annual Inspection — Year 1', date: 'TBD by ARABICA after opening', urgency: 'ok', detail: 'Quality + brand standards check. Per Clause 6.' },
+    { id: 'ob6', title: 'Trademark Expiry — International Reg. 1419109', date: '31 Jan 2028', urgency: 'upcoming', detail: 'Confirm ARABICA renews. India provisional refusal active.' },
+    { id: 'ob7', title: 'Operating Partner Setup (≤20% minority)', date: 'Before first store opens', urgency: 'upcoming', detail: 'Required per Clauses 1.1.20–1.1.21. ARABICA must approve.' },
+    { id: 'ob8', title: 'Initial Training — Key Staff', date: 'Pre-opening', urgency: 'upcoming', detail: 'ARABICA provides at your cost. Travel + hotel for their team.' },
+    { id: 'ob9', title: 'Exclusive Bean Sourcing', date: 'Ongoing from day 1', urgency: 'ok', detail: 'Must purchase green beans only from ARABICA or approved suppliers.' },
+    { id: 'ob10', title: '10-Year Target — 40 Stores', date: 'By end of Initial Term', urgency: 'ok', detail: 'Failure risks exclusive rights. New Targets negotiated at Year 10.' },
+  ]);
+
+  DB.set('log', []);
+  DB.setObj('seeded', { done: true });
+}
+
+// ============================================================
+// NAV & TIME
+// ============================================================
+function initNav() {
+  const now = new Date();
+  const h = now.getHours();
+  document.getElementById('timeOfDay').textContent = h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
+  document.getElementById('navDate').textContent = now.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase();
+}
+
+// ============================================================
+// TAB NAVIGATION
+// ============================================================
+const TABS = ['dashboard','stores','hiring','licenses','supply','b2b','contacts','brand','obligations','log'];
+function switchTab(tab) {
+  TABS.forEach(t => {
+    document.getElementById('page-' + t)?.classList.remove('active');
+    document.getElementById('tab-' + t)?.classList.remove('active');
+  });
+  document.getElementById('page-' + tab)?.classList.add('active');
+  document.getElementById('tab-' + tab)?.classList.add('active');
+  document.getElementById('contentArea').scrollTop = 0;
+  renderTab(tab);
+}
+
+// More tabs accessible via "More" approach — we use the bottom 5 main tabs + render all
+// Map bottom tab buttons
+function switchTabExtra(tab) { switchTab(tab); }
+
+// ============================================================
+// RENDER DISPATCHER
+// ============================================================
+function renderTab(tab) {
+  if (tab === 'dashboard') renderDashboard();
+  if (tab === 'stores') renderStores();
+  if (tab === 'hiring') renderHiring('all');
+  if (tab === 'licenses') renderLicenses('all');
+  if (tab === 'supply') renderSupply();
+  if (tab === 'contacts') renderContacts('all');
+  if (tab === 'brand') renderBrand();
+  if (tab === 'obligations') renderObligations();
+  if (tab === 'log') renderLog();
+  if (tab === 'b2b') {} // static for now
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function renderDashboard() {
+  const stores = DB.get('stores');
+  const hiring = DB.get('hiring');
+  const licenses = DB.get('licenses');
+  const active = stores.filter(s => s.status === 'In Progress').length;
+  document.getElementById('kpi-stores').textContent = active;
+  const openRoles = hiring.filter(h => h.stage === 'open').length;
+  document.getElementById('kpi-hires').textContent = openRoles;
+  const licOk = licenses.filter(l => l.status === 'active').length;
+  document.getElementById('kpi-licenses').textContent = licOk;
+  const pendingLics = licenses.filter(l => l.status === 'pending').length;
+  document.getElementById('kpi-tasks').textContent = pendingLics + openRoles;
+}
+
+// ============================================================
+// STORES
+// ============================================================
+function renderStores() {
+  const stores = DB.get('stores');
+  const el = document.getElementById('storeList');
+  if (!stores.length) { el.innerHTML = '<div class="empty-state"><div class="empty-icon">🏗️</div><div class="empty-text">No stores yet. Add your first store.</div></div>'; return; }
+  el.innerHTML = stores.map((s, si) => {
+    const done = s.stages.filter(st => st.status === 'done').length;
+    const pct = Math.round((done / s.stages.length) * 100);
+    return `
+    <div class="store-card">
+      <div class="store-card-header" onclick="toggleStore('store-stages-${si}')">
+        <div>
+          <div class="store-city">${s.city}</div>
+          <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--warm-mid);margin-top:2px">Target: ${formatDate(s.targetOpen)} · ${pct}% complete</div>
+        </div>
+        <div class="store-type-badge">${s.type}</div>
+      </div>
+      <div class="store-progress-bar"><div class="store-progress-fill" style="width:${pct}%"></div></div>
+      <div class="store-stages" id="store-stages-${si}">
+        ${s.stages.map((st, sti) => `
+          <div class="stage-row" onclick="toggleStageStatus(${si},${sti})">
+            <div class="stage-check ${st.status}">
+              ${st.status === 'done' ? '✓' : st.status === 'active' ? '●' : ''}
+            </div>
+            <div class="stage-info">
+              <div class="stage-name" style="${st.status==='done'?'text-decoration:line-through;color:#aaa':''}">${st.name}</div>
+              <div class="stage-date">${st.date}</div>
+            </div>
+            <div class="stage-assign">${st.owner}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleStore(id) {
+  // All stages visible by default — toggle collapse
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.display = el.style.display === 'none' ? '' : 'none';
+}
+
+function toggleStageStatus(si, sti) {
+  const stores = DB.get('stores');
+  const stages = stores[si].stages;
+  const cur = stages[sti].status;
+  const cycle = { 'pending': 'active', 'active': 'done', 'done': 'pending' };
+  stages[sti].status = cycle[cur];
+  DB.set('stores', stores);
+  renderStores();
+}
+
+// ============================================================
+// HIRING
+// ============================================================
+let currentHireFilter = 'all';
+function renderHiring(filter) {
+  currentHireFilter = filter;
+  const hiring = DB.get('hiring');
+  const filtered = filter === 'all' ? hiring : hiring.filter(h => h.track === filter);
+  const el = document.getElementById('hiringList');
+  if (!filtered.length) { el.innerHTML = '<div class="empty-state"><div class="empty-icon">👤</div><div class="empty-text">No open roles in this category.</div></div>'; return; }
+  const corporate = filtered.filter(h => h.track === 'corporate');
+  const store = filtered.filter(h => h.track === 'store');
+  const barista = filtered.filter(h => h.track === 'barista');
+  let html = '';
+  if (corporate.length && (filter === 'all' || filter === 'corporate')) {
+    html += `<div class="hire-track-header"><div class="hire-track-title">Corporate Team</div><div class="hire-count">${corporate.length} open</div></div>`;
+    html += corporate.map(h => hireCard(h)).join('');
+  }
+  if (store.length && (filter === 'all' || filter === 'store')) {
+    html += `<div class="hire-track-header" style="margin-top:8px"><div class="hire-track-title">Store Operations</div><div class="hire-count">${store.length} open</div></div>`;
+    html += store.map(h => hireCard(h)).join('');
+  }
+  if (barista.length && (filter === 'all' || filter === 'barista')) {
+    html += `<div class="hire-track-header" style="margin-top:8px"><div class="hire-track-title">Barista Team</div><div class="hire-count">${barista.length} open</div></div>`;
+    html += barista.map(h => hireCard(h)).join('');
+  }
+  el.innerHTML = html;
+}
+
+function hireCard(h) {
+  const stageMap = { open: 'stage-open', interview: 'stage-interview', offer: 'stage-offer', hired: 'stage-hired' };
+  const stageLabel = { open: 'Open', interview: 'Interviewing', offer: 'Offer Out', hired: 'Hired' };
+  return `<div class="hire-card" onclick="showHireDetail('${h.id}')">
+    <div class="hire-avatar">${h.icon}</div>
+    <div class="hire-info">
+      <div class="hire-role">${h.role}${h.urgent ? ' <span style="color:var(--red);font-size:10px">●</span>' : ''}</div>
+      <div class="hire-dept">${h.dept.toUpperCase()}</div>
+    </div>
+    <div class="hire-stage ${stageMap[h.stage]}">${stageLabel[h.stage]}</div>
+  </div>`;
+}
+
+function filterHiring(filter, btn) {
+  document.querySelectorAll('#hiringChips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderHiring(filter);
+}
+
+// ============================================================
+// LICENSES
+// ============================================================
+function renderLicenses(filter) {
+  const lics = DB.get('licenses');
+  const filtered = filter === 'all' ? lics :
+    filter === 'pending' ? lics.filter(l => l.status === 'pending') :
+    filter === 'active' ? lics.filter(l => l.status === 'active') :
+    filter === 'expiring' ? lics.filter(l => l.status === 'expiring') : lics;
+  const el = document.getElementById('licenseList');
+  if (!filtered.length) { el.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">No licenses in this category.</div></div>'; return; }
+  el.innerHTML = filtered.map(l => licCard(l)).join('');
+}
+
+function licCard(l) {
+  const badgeMap = { pending: 'lic-pending', active: 'lic-ok', expiring: 'lic-urgent', na: 'lic-na' };
+  const labelMap = { pending: 'Pending', active: 'Active', expiring: 'Expiring Soon', na: 'N/A' };
+  return `<div class="lic-card" onclick="showLicDetail('${l.id}')">
+    <div class="lic-icon-wrap">${l.icon}</div>
+    <div class="lic-info">
+      <div class="lic-name">${l.name}</div>
+      <div class="lic-meta">${l.store} · ${l.type}${l.expiry ? ' · Exp: '+l.expiry : ''}</div>
+    </div>
+    <div class="lic-badge ${badgeMap[l.status]}">${labelMap[l.status]}</div>
+  </div>`;
+}
+
+function filterLic(filter, btn) {
+  document.querySelectorAll('#licChips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderLicenses(filter);
+}
+
+// ============================================================
+// SUPPLY CHAIN
+// ============================================================
+function renderSupply() {
+  const orders = DB.get('orders');
+  document.getElementById('sc-orders').textContent = orders.filter(o => o.status !== 'delivered').length;
+  document.getElementById('sc-vendors').textContent = DB.get('contacts').filter(c => c.cat === 'vendor').length;
+  const el = document.getElementById('orderList');
+  if (!orders.length) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-icon">🌱</div><div class="empty-text">No orders yet.<br>Add your first bean order to get started.</div></div>';
+    return;
+  }
+  const statusMap = { transit: 'order-transit', customs: 'order-customs', delivered: 'order-delivered', placed: 'order-placed' };
+  const statusLabel = { transit: 'In Transit', customs: 'In Customs', delivered: 'Delivered', placed: 'Order Placed' };
+  el.innerHTML = orders.map(o => `
+    <div class="order-card" onclick="showOrderDetail('${o.id}')">
+      <div class="order-row">
+        <div class="order-id">${o.id}</div>
+        <div class="order-status ${statusMap[o.status]}">${statusLabel[o.status]}</div>
+      </div>
+      <div class="order-desc">${o.desc}</div>
+      <div class="order-detail">${o.qty} · ${o.origin} · ETA: ${o.eta}</div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// CONTACTS
+// ============================================================
+function renderContacts(filter) {
+  const contacts = DB.get('contacts');
+  const filtered = filter === 'all' ? contacts : contacts.filter(c => c.cat === filter);
+  const el = document.getElementById('contactList');
+  if (!filtered.length) { el.innerHTML = '<div class="empty-state"><div class="empty-icon">📞</div><div class="empty-text">No contacts yet. Add your first contact.</div></div>'; return; }
+  el.innerHTML = filtered.map(c => `
+    <div class="contact-card">
+      <div class="contact-avatar">${c.initials}</div>
+      <div class="contact-info">
+        <div class="contact-name">${c.name}</div>
+        <div class="contact-role">${c.role}</div>
+        <div class="contact-org">${c.org}</div>
+      </div>
+      <div class="contact-actions">
+        ${c.email ? `<a class="contact-btn" href="mailto:${c.email}" title="Email">✉️</a>` : ''}
+        ${c.phone ? `<a class="contact-btn call-btn" href="tel:${c.phone}" title="Call" style="color:white">📞</a>` : ''}
+        ${!c.phone ? `<button class="contact-btn" onclick="showEditContactModal('${c.id}')" title="Edit">✏️</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterContacts(filter, btn) {
+  document.querySelectorAll('#contactChips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderContacts(filter);
+}
+
+// ============================================================
+// BRAND & MARKETING
+// ============================================================
+function renderBrand() {
+  const campaigns = DB.get('campaigns');
+  const tagMap = { brand: 'tag-brand', social: 'tag-social', pr: 'tag-pr', launch: 'tag-launch' };
+  const tagLabel = { brand: 'Brand', social: 'Social', pr: 'PR', launch: 'Launch' };
+  const el = document.getElementById('campaignList');
+  el.innerHTML = campaigns.map(c => `
+    <div class="campaign-card" onclick="showCampaignDetail('${c.id}')">
+      <div class="campaign-header">
+        <div class="campaign-title">${c.title}</div>
+        <div class="campaign-tag ${tagMap[c.tag]}">${tagLabel[c.tag]}</div>
+      </div>
+      <div style="font-size:12px;color:#888">${c.notes}</div>
+      <div class="campaign-progress-wrap">
+        <div class="campaign-progress-label"><span>Progress</span><span>${c.progress}%</span></div>
+        <div class="campaign-bar"><div class="campaign-fill" style="width:${c.progress}%"></div></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// OBLIGATIONS
+// ============================================================
+function renderObligations() {
+  const obs = DB.get('obligations');
+  const el = document.getElementById('obligationList');
+  el.innerHTML = obs.map(o => `
+    <div class="obligation-card ${o.urgency}" onclick="">
+      <div class="ob-date">${o.date}</div>
+      <div class="ob-title">${o.title}</div>
+      <div class="ob-detail">${o.detail}</div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// LOG
+// ============================================================
+function renderLog() {
+  const logs = DB.get('log');
+  const el = document.getElementById('logList');
+  if (!logs.length) { el.innerHTML = '<div class="empty-state"><div class="empty-icon">📝</div><div class="empty-text">Your daily log is empty.<br>Start capturing notes and decisions.</div></div>'; return; }
+  el.innerHTML = [...logs].reverse().map(l => `
+    <div class="log-entry">
+      <div class="log-time">${l.time}</div>
+      <div class="log-text">${l.text}</div>
+      <span class="log-tag">${l.tag}</span>
+    </div>
+  `).join('');
+}
+
+function addLogEntry() {
+  const text = document.getElementById('logInput').value.trim();
+  if (!text) return;
+  const tag = document.getElementById('logTag').value;
+  const logs = DB.get('log');
+  logs.push({ id: Date.now(), text, tag, time: new Date().toLocaleString('en-IN') });
+  DB.set('log', logs);
+  document.getElementById('logInput').value = '';
+  renderLog();
+  renderDashboard();
+}
+
+// ============================================================
+// MODALS
+// ============================================================
+function closeModal() { document.getElementById('modalContainer').innerHTML = ''; }
+
+function showModal(html) {
+  document.getElementById('modalContainer').innerHTML = `
+    <div class="modal-overlay" onclick="handleOverlayClick(event)">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        ${html}
+      </div>
+    </div>`;
+}
+
+function handleOverlayClick(e) { if (e.target.classList.contains('modal-overlay')) closeModal(); }
+
+// ADD STORE
+function showAddStoreModal() {
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">Add New Store</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <div class="field-label">City</div>
+        <input class="field-input" id="m-city" placeholder="e.g. Delhi" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Store Type</div>
+        <select class="field-select" id="m-type">
+          <option>Flagship</option>
+          <option>Standard</option>
+          <option>Kiosk</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Target Opening Date</div>
+        <input class="field-input" id="m-date" type="date" />
+      </div>
+      <button class="btn-primary" onclick="saveStore()">Add Store</button>
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+    </div>
+  `);
+}
+
+function saveStore() {
+  const city = document.getElementById('m-city').value.trim();
+  if (!city) return;
+  const stores = DB.get('stores');
+  stores.push({
+    id: 'store_' + Date.now(),
+    city,
+    type: document.getElementById('m-type').value,
+    targetOpen: document.getElementById('m-date').value || '',
+    status: 'Planning',
+    stages: [
+      { name: 'Site Identification', status: 'pending', date: 'TBD', owner: 'Founders' },
+      { name: 'Lease Negotiation', status: 'pending', date: 'TBD', owner: 'Legal' },
+      { name: 'Operating Permit from % Arabica', status: 'pending', date: 'TBD', owner: 'ARABICA HQ' },
+      { name: 'Architect Briefed', status: 'pending', date: 'TBD', owner: 'Designated Designer' },
+      { name: 'Design Approval by % Arabica', status: 'pending', date: 'TBD', owner: 'ARABICA HQ' },
+      { name: 'Building Permits / NOCs', status: 'pending', date: 'TBD', owner: 'Legal + PMC' },
+      { name: 'Fit-Out & Construction', status: 'pending', date: 'TBD', owner: 'Contractor' },
+      { name: 'Equipment Installation', status: 'pending', date: 'TBD', owner: 'Vendor' },
+      { name: 'ARABICA Inspection', status: 'pending', date: 'TBD', owner: 'ARABICA HQ' },
+      { name: 'Staff Training', status: 'pending', date: 'TBD', owner: 'Ops Head' },
+      { name: 'Grand Opening', status: 'pending', date: 'TBD', owner: 'All' },
+    ]
+  });
+  DB.set('stores', stores);
+  closeModal();
+  renderStores();
+}
+
+// ADD HIRE
+function showAddHireModal() {
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">Add Open Role</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <div class="field-label">Role Title</div>
+        <input class="field-input" id="m-role" placeholder="e.g. Store Manager — Delhi" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Track</div>
+        <select class="field-select" id="m-track">
+          <option value="corporate">Corporate</option>
+          <option value="store">Store Operations</option>
+          <option value="barista">Barista</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Priority</div>
+        <select class="field-select" id="m-urgent">
+          <option value="false">Normal</option>
+          <option value="true">Urgent</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="saveHire()">Add Role</button>
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+    </div>
+  `);
+}
+
+function saveHire() {
+  const role = document.getElementById('m-role').value.trim();
+  if (!role) return;
+  const track = document.getElementById('m-track').value;
+  const icons = { corporate: '👔', store: '🏪', barista: '☕' };
+  const hiring = DB.get('hiring');
+  hiring.push({ id: 'h_' + Date.now(), role, dept: track, track, stage: 'open', icon: icons[track], urgent: document.getElementById('m-urgent').value === 'true' });
+  DB.set('hiring', hiring);
+  closeModal();
+  renderHiring(currentHireFilter);
+}
+
+function showHireDetail(id) {
+  const h = DB.get('hiring').find(x => x.id === id);
+  if (!h) return;
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">${h.icon} ${h.role}</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <div class="field-label">Update Stage</div>
+        <select class="field-select" id="m-stage" onchange="updateHireStage('${h.id}', this.value)">
+          <option value="open" ${h.stage==='open'?'selected':''}>Open — JD to post</option>
+          <option value="interview" ${h.stage==='interview'?'selected':''}>Interviewing</option>
+          <option value="offer" ${h.stage==='offer'?'selected':''}>Offer Out</option>
+          <option value="hired" ${h.stage==='hired'?'selected':''}>Hired ✓</option>
+        </select>
+      </div>
+      <button class="btn-secondary" onclick="deleteHire('${h.id}')">Remove Role</button>
+      <button class="btn-secondary" onclick="closeModal()">Close</button>
+    </div>
+  `);
+}
+
+function updateHireStage(id, stage) {
+  const hiring = DB.get('hiring');
+  const h = hiring.find(x => x.id === id);
+  if (h) h.stage = stage;
+  DB.set('hiring', hiring);
+  closeModal();
+  renderHiring(currentHireFilter);
+}
+
+function deleteHire(id) {
+  const hiring = DB.get('hiring').filter(h => h.id !== id);
+  DB.set('hiring', hiring);
+  closeModal();
+  renderHiring(currentHireFilter);
+}
+
+// LICENSE DETAIL
+function showLicDetail(id) {
+  const l = DB.get('licenses').find(x => x.id === id);
+  if (!l) return;
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">${l.icon} ${l.name}</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <div class="field-label">Store / Entity</div>
+        <input class="field-input" value="${l.store}" readonly />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Status</div>
+        <select class="field-select" id="m-lic-status">
+          <option value="pending" ${l.status==='pending'?'selected':''}>Pending</option>
+          <option value="active" ${l.status==='active'?'selected':''}>Active</option>
+          <option value="expiring" ${l.status==='expiring'?'selected':''}>Expiring Soon</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Expiry Date</div>
+        <input class="field-input" id="m-lic-exp" type="date" value="${l.expiry}" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Notes</div>
+        <input class="field-input" id="m-lic-notes" value="${l.notes}" />
+      </div>
+      <button class="btn-primary" onclick="saveLicUpdate('${l.id}')">Save Updates</button>
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+    </div>
+  `);
+}
+
+function saveLicUpdate(id) {
+  const lics = DB.get('licenses');
+  const l = lics.find(x => x.id === id);
+  if (l) {
+    l.status = document.getElementById('m-lic-status').value;
+    l.expiry = document.getElementById('m-lic-exp').value;
+    l.notes = document.getElementById('m-lic-notes').value;
+  }
+  DB.set('licenses', lics);
+  closeModal();
+  renderLicenses('all');
+}
+
+// ADD LICENSE
+function showAddLicModal() {
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">Add License / Permit</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <div class="field-label">License Name</div>
+        <input class="field-input" id="m-lname" placeholder="e.g. Fire NOC" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Store / Entity</div>
+        <input class="field-input" id="m-lstore" placeholder="e.g. Hyderabad / Corporate" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Type</div>
+        <select class="field-select" id="m-ltype">
+          <option>Food Safety</option><option>Tax</option><option>Labour</option>
+          <option>Safety</option><option>Municipal</option><option>IP</option>
+          <option>Trade</option><option>Insurance</option><option>Other</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="saveLic()">Add License</button>
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+    </div>
+  `);
+}
+
+function saveLic() {
+  const name = document.getElementById('m-lname').value.trim();
+  if (!name) return;
+  const lics = DB.get('licenses');
+  lics.push({ id: 'l_' + Date.now(), name, store: document.getElementById('m-lstore').value, type: document.getElementById('m-ltype').value, status: 'pending', expiry: '', notes: '', icon: '📋' });
+  DB.set('licenses', lics);
+  closeModal();
+  renderLicenses('all');
+}
+
+// ADD CONTACT
+function showAddContactModal() {
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">Add Contact</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <div class="field-label">Name</div>
+        <input class="field-input" id="m-cname" placeholder="Full name" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Role / Title</div>
+        <input class="field-input" id="m-crole" placeholder="e.g. Architect, Legal Counsel" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Organisation</div>
+        <input class="field-input" id="m-corg" placeholder="Company / Firm name" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Phone (with country code)</div>
+        <input class="field-input" id="m-cphone" type="tel" placeholder="+91 98765 43210" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Email</div>
+        <input class="field-input" id="m-cemail" type="email" placeholder="email@domain.com" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Category</div>
+        <select class="field-select" id="m-ccat">
+          <option value="vendor">Vendor</option>
+          <option value="legal">Legal</option>
+          <option value="design">Design / Architecture</option>
+          <option value="arabica">% Arabica Team</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="saveContact()">Save Contact</button>
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+    </div>
+  `);
+}
+
+function saveContact() {
+  const name = document.getElementById('m-cname').value.trim();
+  if (!name) return;
+  const initials = name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+  const contacts = DB.get('contacts');
+  contacts.push({
+    id: 'c_' + Date.now(), name, initials,
+    role: document.getElementById('m-crole').value,
+    org: document.getElementById('m-corg').value,
+    phone: document.getElementById('m-cphone').value.replace(/\s/g,''),
+    email: document.getElementById('m-cemail').value,
+    cat: document.getElementById('m-ccat').value
+  });
+  DB.set('contacts', contacts);
+  closeModal();
+  renderContacts('all');
+}
+
+function showEditContactModal(id) { showAddContactModal(); }
+
+// ADD ORDER
+function showAddOrderModal() {
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">New Supply Order</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <div class="field-label">Description</div>
+        <input class="field-input" id="m-odesc" placeholder="e.g. Ethiopia Yirgacheffe Green Beans" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Quantity</div>
+        <input class="field-input" id="m-oqty" placeholder="e.g. 100kg" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Origin / Supplier</div>
+        <input class="field-input" id="m-oor" placeholder="e.g. % Arabica HQ, Dubai" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">ETA</div>
+        <input class="field-input" id="m-oeta" placeholder="e.g. Apr 2026" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Status</div>
+        <select class="field-select" id="m-ostatus">
+          <option value="placed">Order Placed</option>
+          <option value="transit">In Transit</option>
+          <option value="customs">In Customs</option>
+          <option value="delivered">Delivered</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="saveOrder()">Add Order</button>
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+    </div>
+  `);
+}
+
+function saveOrder() {
+  const desc = document.getElementById('m-odesc').value.trim();
+  if (!desc) return;
+  const orders = DB.get('orders');
+  const id = 'ORD-' + String(orders.length + 1).padStart(3,'0');
+  orders.push({ id, desc, qty: document.getElementById('m-oqty').value, origin: document.getElementById('m-oor').value, eta: document.getElementById('m-oeta').value, status: document.getElementById('m-ostatus').value });
+  DB.set('orders', orders);
+  closeModal();
+  renderSupply();
+}
+
+// ADD CAMPAIGN
+function showAddCampaignModal() {
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">Add Campaign</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <div class="field-label">Campaign Title</div>
+        <input class="field-input" id="m-ctitle" placeholder="e.g. Hyderabad Opening Week" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Type</div>
+        <select class="field-select" id="m-ctag">
+          <option value="launch">Launch</option>
+          <option value="social">Social</option>
+          <option value="pr">PR</option>
+          <option value="brand">Brand</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Notes</div>
+        <input class="field-input" id="m-cnotes" placeholder="Brief description" />
+      </div>
+      <button class="btn-primary" onclick="saveCampaign()">Add Campaign</button>
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+    </div>
+  `);
+}
+
+function saveCampaign() {
+  const title = document.getElementById('m-ctitle').value.trim();
+  if (!title) return;
+  const campaigns = DB.get('campaigns');
+  campaigns.push({ id: 'c_' + Date.now(), title, tag: document.getElementById('m-ctag').value, notes: document.getElementById('m-cnotes').value, progress: 0 });
+  DB.set('campaigns', campaigns);
+  closeModal();
+  renderBrand();
+}
+
+function showCampaignDetail(id) {
+  const c = DB.get('campaigns').find(x => x.id === id);
+  if (!c) return;
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">${c.title}</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <div class="field-label">Progress (${c.progress}%)</div>
+        <input type="range" min="0" max="100" value="${c.progress}" id="m-cprogress" style="width:100%;margin-top:4px"
+          oninput="document.getElementById('m-cpval').textContent=this.value+'%'" />
+        <div id="m-cpval" style="text-align:right;font-size:12px;color:#888;margin-top:4px">${c.progress}%</div>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Notes</div>
+        <input class="field-input" id="m-cnotes2" value="${c.notes}" />
+      </div>
+      <button class="btn-primary" onclick="saveCampaignUpdate('${c.id}')">Update</button>
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+    </div>
+  `);
+}
+
+function saveCampaignUpdate(id) {
+  const campaigns = DB.get('campaigns');
+  const c = campaigns.find(x => x.id === id);
+  if (c) {
+    c.progress = parseInt(document.getElementById('m-cprogress').value);
+    c.notes = document.getElementById('m-cnotes2').value;
+  }
+  DB.set('campaigns', campaigns);
+  closeModal();
+  renderBrand();
+}
+
+function showB2BDetail(name) {
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">${name}</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:14px;color:#555;line-height:1.6">This prospect segment is in the initial mapping phase. Add specific companies and contacts as you identify them.</p>
+      <button class="btn-primary" style="margin-top:20px" onclick="closeModal()">OK</button>
+    </div>
+  `);
+}
+
+function showAddB2BModal() {
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">Add B2B Prospect</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <div class="field-label">Company Name</div>
+        <input class="field-input" id="m-bname" placeholder="e.g. Taj Hotels Group" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Contact Person</div>
+        <input class="field-input" id="m-bcontact" placeholder="Name + Title" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Potential Volume (kg/month)</div>
+        <input class="field-input" id="m-bvol" placeholder="e.g. 50kg" />
+      </div>
+      <div class="field-group">
+        <div class="field-label">Pipeline Stage</div>
+        <select class="field-select" id="m-bstage">
+          <option>Prospect</option><option>Contacted</option>
+          <option>Sampling</option><option>Negotiating</option><option>Closed</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="closeModal()">Add Prospect</button>
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+    </div>
+  `);
+}
+
+function showOrderDetail(id) {
+  const o = DB.get('orders').find(x => x.id === id);
+  if (!o) return;
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">${o.id}</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <div class="field-label">Description</div>
+        <div style="font-size:14px">${o.desc}</div>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Quantity · Origin · ETA</div>
+        <div style="font-size:14px">${o.qty} · ${o.origin} · ${o.eta}</div>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Update Status</div>
+        <select class="field-select" id="m-order-status">
+          <option value="placed" ${o.status==='placed'?'selected':''}>Order Placed</option>
+          <option value="transit" ${o.status==='transit'?'selected':''}>In Transit</option>
+          <option value="customs" ${o.status==='customs'?'selected':''}>In Customs</option>
+          <option value="delivered" ${o.status==='delivered'?'selected':''}>Delivered</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="updateOrderStatus('${o.id}')">Update Status</button>
+      <button class="btn-secondary" onclick="closeModal()">Close</button>
+    </div>
+  `);
+}
+
+function updateOrderStatus(id) {
+  const orders = DB.get('orders');
+  const o = orders.find(x => x.id === id);
+  if (o) o.status = document.getElementById('m-order-status').value;
+  DB.set('orders', orders);
+  closeModal();
+  renderSupply();
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function formatDate(d) {
+  if (!d) return 'TBD';
+  try { return new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); } catch(e) { return d; }
+}
+
+// ============================================================
+// MORE TABS — accessible by scrolling bottom nav or dedicated buttons
+// ============================================================
+// We add secondary nav at top of some pages for the extra tabs
+function addSecondaryLinks() {
+  // Dashboard gets quick-access row to extra modules
+  const dashPage = document.getElementById('page-dashboard');
+  const extraNav = document.createElement('div');
+  extraNav.style.cssText = 'display:flex;gap:0;overflow-x:auto;padding:16px 20px 4px;scrollbar-width:none;border-bottom:1px solid var(--border)';
+  extraNav.innerHTML = `
+    <button onclick="switchTab('b2b')" style="flex-shrink:0;background:none;border:none;cursor:pointer;padding:8px 14px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#666">B2B Sales</button>
+    <button onclick="switchTab('contacts')" style="flex-shrink:0;background:none;border:none;cursor:pointer;padding:8px 14px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#666">Contacts</button>
+    <button onclick="switchTab('brand')" style="flex-shrink:0;background:none;border:none;cursor:pointer;padding:8px 14px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#666">Brand</button>
+    <button onclick="switchTab('obligations')" style="flex-shrink:0;background:none;border:none;cursor:pointer;padding:8px 14px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#666">Franchise</button>
+    <button onclick="switchTab('log')" style="flex-shrink:0;background:none;border:none;cursor:pointer;padding:8px 14px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#666">Daily Log</button>
+  `;
+  dashPage.insertBefore(extraNav, dashPage.querySelector('.priority-section'));
+}
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  seedData();
+  initNav();
+  addSecondaryLinks();
+  renderDashboard();
+}
+
+init();
+</script>
+
+</body>
+</html>
